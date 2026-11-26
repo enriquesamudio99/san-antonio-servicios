@@ -1,0 +1,157 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  RESIDENTE
+  PRESTADOR
+  ADMIN
+}
+
+enum RequestStatus {
+  PENDIENTE
+  ACEPTADO
+  COMPLETADO
+  CANCELADO
+}
+
+model Neighborhood {
+  id               String                 @id @default(uuid())
+  name             String                 @unique
+  city             String                 @default("Asunción")
+  isActive         Boolean                @default(true)
+  createdAt        DateTime               @default(now())
+  users            User[]
+  providersCovered ProviderNeighborhood[]
+  serviceRequests  ServiceRequest[]
+
+  @@map("neighborhoods")
+}
+
+model User {
+  id              String           @id @default(uuid())
+  email           String           @unique
+  passwordHash    String
+  fullName        String
+  documentId      String           @unique
+  phone           String
+  addressDetails  String?
+  role            Role             @default(RESIDENTE)
+  isActive        Boolean          @default(true)
+  neighborhoodId  String
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+  neighborhood    Neighborhood     @relation(fields: [neighborhoodId], references: [id])
+  providerProfile ProviderProfile?
+  requestsMade    ServiceRequest[] @relation("ResidentRequests")
+  reviewsWritten  Review[]         @relation("ResidentReviews")
+
+  @@index([neighborhoodId, role])
+  @@map("users")
+}
+
+model ProviderProfile {
+  id              String                 @id @default(uuid())
+  userId          String                 @unique
+  bio             String?
+  yearsExperience Int                    @default(0)
+  availability    String
+  isVerified      Boolean                @default(false)
+  averageRating   Float                  @default(0.0)
+  totalReviews    Int                    @default(0)
+  createdAt       DateTime               @default(now())
+  updatedAt       DateTime               @updatedAt
+  user            User                   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  services        ProviderService[]
+  coverageAreas   ProviderNeighborhood[]
+  requests        ServiceRequest[]
+  reviewsReceived Review[]
+
+  @@index([averageRating(sort: Desc), isVerified])
+  @@map("provider_profiles")
+}
+
+model ProviderNeighborhood {
+  providerProfileId String
+  neighborhoodId    String
+  assignedAt        DateTime        @default(now())
+  providerProfile   ProviderProfile @relation(fields: [providerProfileId], references: [id], onDelete: Cascade)
+  neighborhood      Neighborhood    @relation(fields: [neighborhoodId], references: [id], onDelete: Cascade)
+
+  @@id([providerProfileId, neighborhoodId])
+  @@map("provider_neighborhoods")
+}
+
+model Category {
+  id              String            @id @default(uuid())
+  name            String            @unique
+  slug            String            @unique
+  description     String?
+  iconName        String?
+  isActive        Boolean           @default(true)
+  createdAt       DateTime          @default(now())
+  providers       ProviderService[]
+  serviceRequests ServiceRequest[]
+
+  @@index([slug])
+  @@map("categories")
+}
+
+model ProviderService {
+  id                String          @id @default(uuid())
+  providerProfileId String
+  categoryId        String
+  referencePrice    Decimal?        @db.Decimal(10, 0)
+  priceDescription  String?
+  createdAt         DateTime        @default(now())
+  providerProfile   ProviderProfile @relation(fields: [providerProfileId], references: [id], onDelete: Cascade)
+  category          Category        @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+
+  @@unique([providerProfileId, categoryId])
+  @@index([categoryId])
+  @@map("provider_services")
+}
+
+model ServiceRequest {
+  id                String          @id @default(uuid())
+  residentId        String
+  providerProfileId String
+  categoryId        String
+  neighborhoodId    String
+  description       String
+  status            RequestStatus   @default(PENDIENTE)
+  scheduledDate     DateTime?
+  completedAt       DateTime?
+  createdAt         DateTime        @default(now())
+  updatedAt         DateTime        @updatedAt
+  resident          User            @relation("ResidentRequests", fields: [residentId], references: [id])
+  providerProfile   ProviderProfile @relation(fields: [providerProfileId], references: [id])
+  category          Category        @relation(fields: [categoryId], references: [id])
+  neighborhood      Neighborhood    @relation(fields: [neighborhoodId], references: [id])
+  review            Review?
+
+  @@index([residentId, status])
+  @@index([providerProfileId, status])
+  @@map("service_requests")
+}
+
+model Review {
+  id                String          @id @default(uuid())
+  serviceRequestId  String          @unique
+  residentId        String
+  providerProfileId String
+  rating            Int
+  comment           String?
+  createdAt         DateTime        @default(now())
+  serviceRequest    ServiceRequest  @relation(fields: [serviceRequestId], references: [id], onDelete: Cascade)
+  resident          User            @relation("ResidentReviews", fields: [residentId], references: [id])
+  providerProfile   ProviderProfile @relation(fields: [providerProfileId], references: [id], onDelete: Cascade)
+
+  @@index([providerProfileId, rating])
+  @@map("reviews")
+}
