@@ -43,6 +43,41 @@ const FALLBACK_CATEGORIES: Category[] = [
     description: 'Aires acondicionados, mantenimiento, carga de gas y heladeras.',
     iconName: 'snowflake',
   },
+  {
+    id: 'mecanica',
+    name: 'Mecánica',
+    slug: 'mecanica',
+    description: 'Auxilio mecánico a domicilio, frenos, baterías y mantenimiento automotor.',
+    iconName: 'car',
+  },
+  {
+    id: 'jardineria',
+    name: 'Jardinería',
+    slug: 'jardineria',
+    description: 'Corte de césped, poda de árboles, paisajismo y limpieza de patios.',
+    iconName: 'trees',
+  },
+  {
+    id: 'peluqueria',
+    name: 'Peluquería',
+    slug: 'peluqueria',
+    description: 'Cortes a domicilio, barbería, peinados y coloración familiar.',
+    iconName: 'scissors',
+  },
+  {
+    id: 'albanileria',
+    name: 'Albañilería',
+    slug: 'albanileria',
+    description: 'Refacciones, revoques, pisos, muros, techos e impermeabilización.',
+    iconName: 'hammer',
+  },
+  {
+    id: 'pintura',
+    name: 'Pintura',
+    slug: 'pintura',
+    description: 'Pintura interior y exterior, enduido, antihumedad y barnizado.',
+    iconName: 'paintbrush',
+  },
 ];
 
 export function HomePage() {
@@ -181,7 +216,7 @@ export function HomePage() {
           </Link>
         </div>
 
-        <div className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {categories.map((category) => (
             <Link
               key={category.slug}

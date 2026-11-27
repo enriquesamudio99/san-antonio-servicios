@@ -139,16 +139,24 @@ Abre la aplicación en `http://localhost:5173`.
 
 ## Credenciales de Prueba (Defensa de Tesis)
 
-El script `backend/prisma/seed.ts` carga automáticamente los barrios **San Antonio** y **Sajonia** (Asunción), las 4 categorías (**Electricidad**, **Plomería**, **Cerrajería** y **Refrigeración**), solicitudes completadas, reseñas verificadas de 4 y 5 estrellas, y los siguientes usuarios de demostración:
+El script `backend/prisma/seed.ts` carga automáticamente los barrios **San Antonio** y **Sajonia** (Asunción), **9 categorías de oficios** (**Electricidad**, **Plomería**, **Cerrajería**, **Refrigeración**, **Mecánica**, **Jardinería**, **Peluquería**, **Albañilería** y **Pintura**), **10 residentes (Población A)** y **36 prestadores (Población B — 4 por oficio)** con tarifas en Guaraníes, solicitudes en distintos estados y reseñas verificadas.
 
 **Contraseña general para todas las cuentas de prueba:** `SanAntonio2026*`
 
 | Población | Rol | Nombre Completo | Correo Electrónico | Cédula (CI) | Oficio / Barrio | Tarifa Ref. (PYG) |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Población A** | `RESIDENTE` | María José Benítez | `vecino@sanantonio.com.py` | `3500111` | Vecina · San Antonio | — |
+| **Población A** | `RESIDENTE` | María José Benítez | `vecino@sanantonio.com.py` | `3500111` | Vecina · San Antonio *(+9 vecinos más)* | — |
 | **Población B** | `PRESTADOR` | Carlos Alberto Giménez | `carlos.electricista@sanantonio.com.py` | `4100222` | Electricidad · San Antonio y Sajonia | `Gs. 120.000` |
-| **Población B** | `PRESTADOR` | Ramón Eduardo Duarte | `ramon.plomero@sanantonio.com.py` | `4200333` | Plomería · San Antonio | `Gs. 100.000` |
-| **Población B** | `PRESTADOR` | Jorge Luis Maidana | `jorge.cerrajero@sanantonio.com.py` | `4300444` | Cerrajería · San Antonio | `Gs. 150.000` |
+| **Población B** | `PRESTADOR` | Ramón Eduardo Duarte | `ramon.plomero@sanantonio.com.py` | `4200333` | Plomería · San Antonio y Sajonia | `Gs. 100.000` |
+| **Población B** | `PRESTADOR` | Jorge Luis Maidana | `jorge.cerrajero@sanantonio.com.py` | `4300444` | Cerrajería · San Antonio y Sajonia | `Gs. 150.000` |
+| **Población B** | `PRESTADOR` | Sergio Antonio López | `sergio.frio@sanantonio.com.py` | `4400501` | Refrigeración · San Antonio y Sajonia | `Gs. 150.000` |
+| **Población B** | `PRESTADOR` | Pedro Pablo Estigarribia | `pedro.mecanica@sanantonio.com.py` | `4500601` | Mecánica · San Antonio y Sajonia | `Gs. 150.000` |
+| **Población B** | `PRESTADOR` | Julio César Ferreira | `julio.jardines@sanantonio.com.py` | `4600701` | Jardinería · San Antonio y Sajonia | `Gs. 80.000` |
+| **Población B** | `PRESTADOR` | Lorena Beatriz Cardozo | `lorena.peluqueria@sanantonio.com.py` | `4700801` | Peluquería · San Antonio y Sajonia | `Gs. 70.000` |
+| **Población B** | `PRESTADOR` | Antonio Ramón Espínola | `antonio.obras@sanantonio.com.py` | `4800901` | Albañilería · San Antonio y Sajonia | `Gs. 180.000` |
+| **Población B** | `PRESTADOR` | Alberto Nicolás Franco | `alberto.pintura@sanantonio.com.py` | `4901001` | Pintura · San Antonio y Sajonia | `Gs. 150.000` |
+
+*(Ver `backend/prisma/seed.ts` para la lista completa de los 10 residentes y 36 prestadores.)*
 
 ---
 

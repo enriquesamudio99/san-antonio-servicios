@@ -1,4 +1,15 @@
-import { Droplets, KeyRound, Snowflake, Wrench, Zap } from 'lucide-react';
+import {
+  Car,
+  Droplets,
+  Hammer,
+  KeyRound,
+  Paintbrush,
+  Scissors,
+  Snowflake,
+  Trees,
+  Wrench,
+  Zap,
+} from 'lucide-react';
 
 interface CategoryIconProps {
   iconName?: string | null;
@@ -20,6 +31,21 @@ export function CategoryIcon({ iconName, slug, className = 'h-5 w-5' }: Category
   }
   if (key.includes('snow') || key.includes('refrig')) {
     return <Snowflake className={className} aria-hidden="true" />;
+  }
+  if (key.includes('car') || key.includes('mecan')) {
+    return <Car className={className} aria-hidden="true" />;
+  }
+  if (key.includes('tree') || key.includes('jardin')) {
+    return <Trees className={className} aria-hidden="true" />;
+  }
+  if (key.includes('sciss') || key.includes('peluq')) {
+    return <Scissors className={className} aria-hidden="true" />;
+  }
+  if (key.includes('hammer') || key.includes('alban')) {
+    return <Hammer className={className} aria-hidden="true" />;
+  }
+  if (key.includes('paint') || key.includes('pintu')) {
+    return <Paintbrush className={className} aria-hidden="true" />;
   }
 
   return <Wrench className={className} aria-hidden="true" />;
